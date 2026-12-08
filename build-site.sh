@@ -14,6 +14,8 @@ cp -R site/. dist/
 cp -R publish/Web/wwwroot dist/dom
 cp -R publish/Skia/wwwroot dist/skia
 touch dist/.nojekyll
+# The CLI caches the runner per build: a new deploy gets a fresh cache.
+echo "$(git rev-parse --short HEAD 2>/dev/null || echo dev)-$(date -u +%Y%m%d%H%M%S)" > dist/version.txt
 rm -rf publish
 
 du -sh dist dist/dom dist/skia

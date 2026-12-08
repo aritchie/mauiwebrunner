@@ -15,6 +15,29 @@ Everything happens in the tab: the page is static files, and nothing is uploaded
 > **Best effort.** It *tries* to create a web version of the app. It can't always account for custom handlers,
 > platform code (`#if ANDROID` / `#if IOS`), native libraries or third-party packages with platform builds.
 
+## Run your own project: the `mauiwebrunner` CLI
+
+Download the executable for your machine from the repo root (`mauiwebrunner-osx-arm64`, `-osx-x64`, `-win-x64.exe`,
+`-linux-x64`), or from the links on the site. It needs .NET 10 or later.
+
+```bash
+curl -fLo mauiwebrunner https://github.com/aritchie/mauiwebrunner/raw/main/mauiwebrunner-osx-arm64 && chmod +x mauiwebrunner
+./mauiwebrunner src/MyApp                  # build the Android head, run it as HTML
+./mauiwebrunner src/MyApp -p ios -r both   # build the iOS head (Mac + Xcode), both renderers side by side
+./mauiwebrunner MyApp-Signed.apk -r skia   # an .apk, .ipa or .app you already have
+```
+
+1. **Package.** An `.apk` / `.ipa` is used as is, and an `.app` is zipped as an `.ipa`. A project (`.csproj`, or a
+   folder with one) is built with `dotnet build`, Android by default (`-p ios` for the iOS head), with the flags the
+   runner needs: `EmbedAssembliesIntoApk=true` for Android, and `EnableCodeSigning=false` plus
+   `PublishReadyToRunStripILBodies=false` for iOS, so the IL is kept. Anything after `--` goes to `dotnet build`.
+2. **Serve.** Shiny.Net.HttpServer serves the package at `/__app/` and the runner beside it on `localhost` (port
+   5733, or a free one). The runner comes from GitHub Pages and is cached in `~/.mauiwebrunner/site/<build>` per
+   deployed build (`version.txt`), so it works offline once cached. `--site dist` serves a local build instead.
+3. **Open.** The default browser opens on `?apk=__app/<package>&renderer=dom|skia|both`.
+
+`./publish-cli.sh` rebuilds the four executables (framework-dependent single files, about 2 MB each) into the repo root.
+
 ## Build and run
 
 It builds against a checkout of [shinyorg/mauiplatforms](https://github.com/shinyorg/mauiplatforms) at
