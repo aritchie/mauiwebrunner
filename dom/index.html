@@ -2,6 +2,14 @@
 <html lang="en">
 <head>
     <meta charset="utf-8" />
+    <!-- Moved: the runner now lives at https://shinyorg.github.io/mauiplatforms/runner/ (source: shinyorg/mauiplatforms,
+         tools/MauiWebRunner). Only this host redirects, with the same path, query and hash: copies of the old
+         mauiwebrunner CLI serve this site from localhost and keep working. -->
+    <link rel="canonical" href="https://shinyorg.github.io/mauiplatforms/runner/" />
+    <script>
+        if (location.hostname === 'aritchie.github.io')
+            location.replace('https://shinyorg.github.io/mauiplatforms/runner/' + location.pathname.replace(/^\/mauiwebrunner\/?/, '') + location.search + location.hash);
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>MAUI Web Runner</title>
     <style>
