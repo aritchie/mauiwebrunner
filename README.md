@@ -1,5 +1,16 @@
 # MAUI Web Runner
 
+> **This has moved to [shinyorg/mauiplatforms](https://github.com/shinyorg/mauiplatforms/tree/main/tools/MauiWebRunner)**
+> (`tools/MauiWebRunner`), next to the web backends it runs on.
+>
+> - **Run it:** [shinyorg.github.io/mauiplatforms/runner](https://shinyorg.github.io/mauiplatforms/runner/) (the old
+>   aritchie.github.io/mauiwebrunner address redirects there)
+> - **CLI:** `curl -fLo mauiwebrunner https://shinyorg.github.io/mauiplatforms/runner/cli/mauiwebrunner-osx-arm64 && chmod +x mauiwebrunner`
+>   (also `-osx-x64`, `-win-x64.exe` and `-linux-x64`)
+> - **Issues and changes:** [shinyorg/mauiplatforms](https://github.com/shinyorg/mauiplatforms)
+>
+> This repo is no longer updated. What follows is the README as it was when it moved.
+
 Runs the .NET MAUI app inside an **Android APK** or **iOS IPA** in the browser, with no emulator. The app's own
 assemblies run on .NET for WebAssembly with the platform layer swapped for one of two [Shiny mauiplatforms](https://github.com/shinyorg/mauiplatforms)
 browser backends, or both side by side:
